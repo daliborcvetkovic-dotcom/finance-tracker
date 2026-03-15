@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Praćenje ličnih finansija</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>💰 Lične finansije</h1>
+      <p class="subtitle">Pregled po danu, mesecu i godini</p>
+    </header>
+
+    <section class="display-currency">
+      <label for="displayCurrency">Prikaži iznose u:</label>
+      <select id="displayCurrency">
+        <option value="RSD">RSD (dinari)</option>
+        <option value="EUR">EUR</option>
+        <option value="CZK">CZK (češka kruna)</option>
+        <option value="USD">USD</option>
+      </select>
+    </section>
+
+    <section class="summary-cards">
+      <div class="card income">
+        <span class="label">Prihodi</span>
+        <span class="value" id="totalIncome">0</span>
+      </div>
+      <div class="card expense">
+        <span class="label">Rashodi</span>
+        <span class="value" id="totalExpense">0</span>
+      </div>
+      <div class="card balance">
+        <span class="label">Balans</span>
+        <span class="value" id="totalBalance">0</span>
+      </div>
+    </section>
+
+    <section class="period-nav">
+      <div class="tabs">
+        <button type="button" class="tab active" data-period="day">Dan</button>
+        <button type="button" class="tab" data-period="month">Mesec</button>
+        <button type="button" class="tab" data-period="year">Godina</button>
+      </div>
+      <div class="period-picker">
+        <input type="date" id="periodDate" title="Izaberi datum">
+        <select id="periodMonth" class="hidden"></select>
+        <select id="periodYear" class="hidden"></select>
+      </div>
+    </section>
+
+    <section class="add-form">
+      <h2>Nova transakcija</h2>
+      <form id="transactionForm">
+        <div class="form-row">
+          <label>
+            <input type="radio" name="type" value="income" id="typeIncome">
+            Prihod
+          </label>
+          <label>
+            <input type="radio" name="type" value="expense" id="typeExpense" checked>
+            Rashod
+          </label>
+        </div>
+        <div class="form-row form-group">
+          <div class="form-group flex-1">
+            <label for="amount">Iznos</label>
+            <input type="number" id="amount" min="0" step="0.01" required placeholder="npr. 1500">
+          </div>
+          <div class="form-group currency-select">
+            <label for="transactionCurrency">Valuta</label>
+            <select id="transactionCurrency">
+              <option value="RSD">RSD</option>
+              <option value="EUR">EUR</option>
+              <option value="CZK">CZK</option>
+              <option value="USD">USD</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="category">Kategorija</label>
+          <select id="category">
+            <option value="plate">Plate</option>
+            <option value="freelance">Freelance</option>
+            <option value="ostalo_prihod">Ostali prihodi</option>
+            <option value="hrana">Hrana</option>
+            <option value="stan">Stan / računi</option>
+            <option value="transport">Transport</option>
+            <option value="zabava">Zabava</option>
+            <option value="zdravlje">Zdravlje</option>
+            <option value="ostalo_rashod">Ostali rashodi</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="date">Datum</label>
+          <input type="date" id="date" required>
+        </div>
+        <div class="form-group">
+          <label for="note">Napomena (opciono)</label>
+          <input type="text" id="note" placeholder="Kratak opis">
+        </div>
+        <button type="submit" class="btn btn-primary">Dodaj transakciju</button>
+      </form>
+    </section>
+
+    <section class="exchange-rates">
+      <button type="button" class="rates-toggle" id="ratesToggle" aria-expanded="false">
+        💱 Kursna lista (1 jedinica = X RSD)
+      </button>
+      <div class="rates-panel hidden" id="ratesPanel">
+        <p class="rates-hint">Unesi koliko dinara (RSD) vredi 1 jedinica valute. Iznosi u aplikaciji će se automatski preračunati.</p>
+        <div class="rate-row">
+          <label>1 EUR =</label>
+          <input type="number" id="rateEUR" min="0" step="0.01" placeholder="117">
+          <span>RSD</span>
+        </div>
+        <div class="rate-row">
+          <label>1 USD =</label>
+          <input type="number" id="rateUSD" min="0" step="0.01" placeholder="108">
+          <span>RSD</span>
+        </div>
+        <div class="rate-row">
+          <label>1 CZK =</label>
+          <input type="number" id="rateCZK" min="0" step="0.0001" placeholder="4.2">
+          <span>RSD</span>
+        </div>
+        <div class="rate-preview" id="ratePreview">
+          <span>Pregled: 1 CZK = <strong id="previewCZK">–</strong> RSD</span>
+          <span>1 EUR = <strong id="previewEUR">–</strong> RSD</span>
+          <span>1 USD = <strong id="previewUSD">–</strong> RSD</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="transactions">
+      <h2>Transakcije</h2>
+      <p class="period-label" id="periodLabel">Danas</p>
+      <ul id="transactionList"></ul>
+      <p class="empty-state" id="emptyState">Nema transakcija za izabrani period.</p>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
