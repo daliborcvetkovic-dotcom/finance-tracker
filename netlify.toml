@@ -1,0 +1,4 @@
+# Netlify konfiguracija za finance-tracker
+[build]
+  publish = "."
+  # Nema build koraka - statični HTML/CSS/JS

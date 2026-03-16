@@ -1,11 +1,13 @@
 const STORAGE_KEY = 'finance-tracker-transactions';
 const RATES_KEY = 'finance-tracker-rates';
+const RATES_VERSION_KEY = 'finance-tracker-rates-version';
 const DISPLAY_CURRENCY_KEY = 'finance-tracker-display-currency';
+const CURRENT_RATES_VERSION = '2026-03-15';
 
 const CURRENCIES = ['RSD', 'EUR', 'CZK', 'USD'];
 const CURRENCY_LABELS = { RSD: 'RSD', EUR: 'EUR', CZK: 'CZK', USD: 'USD' };
 
-const DEFAULT_RATES = { RSD: 1, EUR: 117, USD: 108, CZK: 4.2 };
+const DEFAULT_RATES = { RSD: 1, EUR: 117.41, USD: 102.08, CZK: 4.8 };
 
 const categories = {
   income: ['plate', 'freelance', 'ostalo_prihod'],
@@ -42,6 +44,13 @@ function loadTransactions() {
 
 function loadRates() {
   try {
+    const savedVersion = localStorage.getItem(RATES_VERSION_KEY);
+    if (savedVersion !== CURRENT_RATES_VERSION) {
+      exchangeRates = { ...DEFAULT_RATES };
+      saveRates();
+      localStorage.setItem(RATES_VERSION_KEY, CURRENT_RATES_VERSION);
+      return;
+    }
     const raw = localStorage.getItem(RATES_KEY);
     if (raw) {
       const saved = JSON.parse(raw);
